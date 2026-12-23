@@ -1,0 +1,4 @@
+# Le site généré se trouve dans docs/ (voir README).
+[build]
+  command = "node build.mjs"
+  publish = "docs"
