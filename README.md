@@ -14,3 +14,5 @@ node build.mjs
 ```
 
 Pour GitHub Pages : Settings → Pages → Deploy from a branch → dossier `/docs`.
+
+Pour Netlify : `netlify.toml` indique déjà le dossier à publier (`docs`) et la commande de build. En glisser-déposer, déposez le dossier `docs/` (pas tout le projet).
