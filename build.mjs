@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import c from './site.config.mjs';
-import { hero, mark, rosette, waves } from './src/art.mjs';
+import { hero, mark, rosette, twig, waves } from './src/art.mjs';
 
 const OUT = new URL('./docs/', import.meta.url);
 const esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
@@ -13,7 +13,7 @@ const page = (id, title, desc, body) => ({ id, html: `<!DOCTYPE html>
 <meta name="claude:search" content="${desc} Site vitrine en français d'un institut d'arabe et de Coran en ligne, vert nuit et or, avec des animations au défilement.">
 <meta name="description" content="${desc}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141a12">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/el-messiri-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css"></head><body data-page="${id}">
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="in"><a class="logo" href="index.html">${mark}<span>${c.nom}</span></a>
@@ -26,7 +26,7 @@ const page = (id, title, desc, body) => ({ id, html: `<!DOCTYPE html>
 ${wa ? `<a class="wa" href="${wa}">Une question ? WhatsApp</a>` : ''}
 <script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script><script src="assets/site.js"></script></body></html>` });
 
-const top = (h, p, art = '', btn = true) => `<section class="head${art ? ' split' : ''}"><div class="in"><div><h1>${h}</h1><p class="lead">${p}</p>${btn ? cta('S’inscrire aux cours') : ''}</div>${art}</div>${waves}</section>`;
+const top = (h, p, art = '', btn = true) => `<section class="head${art ? ' split' : ''}"><div class="in"><div><h1>${h}</h1><p class="lead">${p}</p>${btn ? cta('S’inscrire aux cours') : ''}</div>${art}</div>${art ? '' : twig}${waves}</section>`;
 const ask = `<section class="ask"><div class="in" data-rise><h2>Une question avant de commencer ?</h2><p>Niveau, horaires, choix du cours : écrivez-nous, nous vous répondrons.</p><a class="btn leafy" href="contact.html">Nous contacter</a></div></section>`;
 
 // Racine k-t-b : [mot arabe découpé, lettres de la racine marquées *], sens

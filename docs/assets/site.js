@@ -73,7 +73,14 @@ if (moving) {
         ScrollTrigger.create({ trigger: '.hero', onToggle: s => wind.forEach(w => w.paused(!s.isActive)) });
       });
     gsap.to('.bough', { y: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  } else gsap.from('.head .in>*', { autoAlpha: 0, y: 24, duration: .8, stagger: .12, ease: 'power3.out' });
+  } else {
+    if ($('.twig')) gsap.timeline()
+      .fromTo('.twig .draw', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' })
+      .from('.leaf', { scale: 0, rotation: -50, svgOrigin: '0 0', duration: .7, stagger: .07, ease: 'back.out(1.8)' }, .4)
+      .from('.bloom', { scale: 0, rotation: -120, svgOrigin: '0 0', duration: .7, stagger: .12, ease: 'back.out(2)' }, .8)
+      .from('.fruit', { scale: 0, svgOrigin: '0 0', duration: 1.2, stagger: .18, ease: 'elastic.out(1,.6)' }, .7);
+    gsap.from('.head .in>*', { autoAlpha: 0, y: 24, duration: .8, stagger: .12, ease: 'power3.out' });
+  }
 
   // Vagues : deux nappes glissent à des vitesses différentes
   $$('.waves').forEach(w => gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: w.parentNode, start: 'top top', end: 'bottom top', scrub: .6 } })

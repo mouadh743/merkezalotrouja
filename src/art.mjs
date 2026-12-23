@@ -39,3 +39,7 @@ export const rosette = `<svg class="rosette" viewBox="-200 -200 400 400" role="i
 <g class="r1" fill="none" stroke="#d9b14f" stroke-width="3">${sq(134, 22.5)}${sq(134, 67.5)}</g><circle r="56" fill="#f2cf3b"/><text y="21" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="50" fill="#173024" direction="rtl" lang="ar">اقرأ</text></svg>`;
 
 export const waves = `<div class="waves" aria-hidden="true"><svg viewBox="0 0 2400 160" preserveAspectRatio="none"><path class="w1" d="M0 90C150 20 300 20 480 80S820 150 1000 80S1350 10 1560 74S1900 140 2080 80S2300 40 2400 70V160H0Z" fill="#d9b14f"/><path class="w2" d="M0 100C200 160 330 60 540 72S900 150 1120 104S1480 40 1700 96S2100 150 2400 84V160H0Z" fill="#fff"/></svg></div>`;
+
+export const twig = `<svg class="twig" viewBox="0 0 560 330" aria-hidden="true"><defs><linearGradient id="zest" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe45c"/><stop offset="1" stop-color="#e2ac25"/></linearGradient></defs>
+${leaf(180, 74, 150, .9, '#3d6430')}<path class="draw" pathLength="1" d="M580-10C470 70 330 40 210 72S90 70 40 96" fill="none" stroke="#5b4322" stroke-width="10" stroke-linecap="round"/>
+${leaf(100, 78, 120, .8)}${leaf(260, 60, -120, .7)}${leaf(420, 48, 70, 1.05, '#64913f')}${leaf(330, 56, 105, .8, '#64913f')}${fruit(214, 70, 1.05, 't1')}${fruit(376, 52, 1.25, 't2')}${blossom(52, 94, .8)}${blossom(300, 56, .7)}</svg>`;
